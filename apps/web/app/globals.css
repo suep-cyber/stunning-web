@@ -1,0 +1,221 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,700;0,800;0,900;1,400;1,700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Core Brand */
+    --brand-red: #B91C1C;
+    --brand-black: #0F172A;
+    --brand-dark: #020617;
+    --brand-grey: #F1F5F9;
+    --brand-surface: #F8FAFC;
+    --brand-text: #0F172A;
+    --brand-text-muted: #64748B;
+    --bg-main: #FFFFFF;
+
+    /* Editorial Badge Colors */
+    --color-breaking: #DC2626;
+    --color-exclusive: #7C3AED;
+    --color-analysis: #0369A1;
+    --color-live: #16A34A;
+
+    /* Workflow Status Colors */
+    --status-draft: #F59E0B;
+    --status-submitted: #3B82F6;
+    --status-review: #8B5CF6;
+    --status-revision: #F97316;
+    --status-approved: #10B981;
+    --status-scheduled: #06B6D4;
+    --status-published: #059669;
+    --status-archived: #6B7280;
+
+    /* Dashboard Accent */
+    --dash-sidebar: #0F172A;
+    --dash-sidebar-hover: rgba(255,255,255,0.05);
+    --dash-card: #FFFFFF;
+    --dash-border: #E2E8F0;
+  }
+
+  .dark {
+    --brand-red: #EF4444;
+    --brand-black: #F8FAFC;
+    --brand-dark: #F1F5F9;
+    --brand-grey: #1E293B;
+    --brand-surface: #0F172A;
+    --brand-text: #F8FAFC;
+    --brand-text-muted: #94A3B8;
+    --bg-main: #020617;
+
+    --dash-sidebar: #020617;
+    --dash-card: #0F172A;
+    --dash-border: rgba(255,255,255,0.06);
+  }
+
+  body {
+    @apply transition-colors duration-500;
+    background-color: var(--bg-main);
+    color: var(--brand-text);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply tracking-tight transition-colors duration-500;
+    color: var(--brand-text);
+  }
+}
+
+@layer components {
+  .news-container {
+    @apply max-w-7xl mx-auto px-4;
+  }
+
+  /* Premium Article Typography (Magazine Feel) */
+  .article-content p {
+    @apply leading-[1.8] md:leading-[1.9] text-brand-text/90 antialiased;
+  }
+
+  .article-content p:first-of-type::first-letter {
+    font-family: 'Playfair Display', var(--font-playfair), Georgia, serif;
+    @apply float-left text-brand-red mr-3 text-7xl md:text-8xl font-black leading-[0.7] mt-3;
+    initial-letter: 3; /* Modern CSS property for better drop caps */
+  }
+
+  .article-content h2, .article-content h3 {
+    @apply mt-16 mb-6 font-serif font-black tracking-tighter text-brand-black dark:text-white;
+  }
+
+  .pull-quote {
+    @apply relative my-12 py-10 px-12 border-y-2 border-brand-red/10 bg-brand-red/[0.02];
+  }
+
+  .pull-quote::before {
+    content: '"';
+    @apply absolute -top-4 left-6 text-8xl font-serif text-brand-red opacity-10 leading-none select-none;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Dashboard Card System */
+  .dash-card {
+    @apply bg-white dark:bg-slate-900/60 border border-gray-100 dark:border-white/5 rounded-lg shadow-sm;
+    @apply hover:shadow-md transition-all duration-300;
+  }
+
+  .dash-card-header {
+    @apply flex justify-between items-center px-6 py-4 border-b border-gray-50 dark:border-white/5;
+  }
+
+  .dash-card-body {
+    @apply p-6;
+  }
+
+  .dash-label {
+    @apply text-[10px] font-black uppercase tracking-[0.2em] text-gray-400;
+  }
+
+  .dash-value {
+    @apply text-3xl font-black text-brand-black dark:text-white;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  /* Status Badge System */
+  .status-badge {
+    @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[9px] font-black uppercase tracking-widest;
+  }
+
+  .status-draft      { @apply bg-amber-50 text-amber-700 dark:bg-amber-900/20 dark:text-amber-400; }
+  .status-submitted   { @apply bg-blue-50 text-blue-700 dark:bg-blue-900/20 dark:text-blue-400; }
+  .status-review      { @apply bg-violet-50 text-violet-700 dark:bg-violet-900/20 dark:text-violet-400; }
+  .status-revision    { @apply bg-orange-50 text-orange-700 dark:bg-orange-900/20 dark:text-orange-400; }
+  .status-approved    { @apply bg-emerald-50 text-emerald-700 dark:bg-emerald-900/20 dark:text-emerald-400; }
+  .status-scheduled   { @apply bg-cyan-50 text-cyan-700 dark:bg-cyan-900/20 dark:text-cyan-400; }
+  .status-published   { @apply bg-green-50 text-green-700 dark:bg-green-900/20 dark:text-green-400; }
+  .status-archived    { @apply bg-gray-50 text-gray-500 dark:bg-gray-800 dark:text-gray-400; }
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes countUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.6s ease-out forwards;
+}
+
+.animate-slide-in {
+  animation: slideInRight 0.4s ease-out forwards;
+}
+
+.animate-count-up {
+  animation: countUp 0.5s ease-out forwards;
+}
+
+.animate-shimmer {
+  background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.05) 50%, transparent 100%);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media print {
+  .no-print, 
+  header, 
+  footer, 
+  aside, 
+  nav, 
+  .share-sidebar, 
+  .comment-section, 
+  button,
+  .reading-progress,
+  .ad-space {
+    display: none !important;
+  }
+  
+  body {
+    background: white !important;
+    color: black !important;
+  }
+  
+  .article-content {
+    font-size: 12pt !important;
+    line-height: 1.6 !important;
+  }
+  
+  .max-w-4xl, .max-w-7xl {
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  
+  img {
+    max-width: 100% !important;
+  }
+}
+
